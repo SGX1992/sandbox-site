@@ -1,0 +1,8 @@
+<svg width="380" height="380" viewBox="2675.55 821.9 380 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="xg" x1="2847.55" y1="865.167" x2="2865.72" y2="1272.01" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7B21"/><stop offset="1" stop-color="#9F0F05"/></linearGradient>
+<path id="xp" d="M2694.44 1225.3L2810.93 1059.33L2722.36 932.605H2775.12L2850.97 1042.85H2824.12L2983.43 813.008H3036.67L2863.69 1059.33L2951.79 1186.54H2899.03L2824.12 1076.29H2850.5L2748.14 1225.3H2694.44Z"/>
+<mask id="xm" maskUnits="userSpaceOnUse" x="2680" y="800" width="370" height="440"><rect x="2680" y="831.852" width="370" height="360.07" fill="white"/><path d="M2762.75 1010.88L2896.68 1197.3" stroke="black" stroke-width="22.2097"/><path d="M2799.09 947.612L2964.65 1188.55" stroke="black" stroke-width="22.2097"/></mask>
+</defs>
+<g mask="url(#xm)"><use href="#xp" fill="white"/></g>
+</svg>
