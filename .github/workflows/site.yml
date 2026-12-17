@@ -1,0 +1,79 @@
+# Publishes the site to GitHub Pages and keeps it in step with the Notion page
+# "SANDBOX website content" (see cms/sync.py).
+#
+#   push            deploy.sh pushed new code: always build and deploy
+#   every 10 min    deploy only if the content in Notion changed. GitHub's own timer fires only every
+#                   few hours in practice, so cms/trigger.sh on the office Mac starts the same check
+#                   every 10 minutes (run by hand with only_if_changed)
+#   run by hand     build and deploy now
+name: site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      only_if_changed:
+        description: Deploy only when the content in Notion changed (used by the 10-minute trigger)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+      bake: ${{ steps.check.outputs.bake }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: cms
+      - id: check
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python3 cms/sync.py check --event "${{ (github.event_name == 'schedule' || inputs.only_if_changed) && 'schedule' || github.event_name }}"
+      # GitHub switches scheduled workflows off after 60 quiet days; this keeps the timer running.
+      - if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site.yml/enable" || true
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: needs.check.outputs.bake == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: needs.check.outputs.bake == 'true'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          pip install --quiet pillow
+          python cms/sync.py build --root .
+      - run: |
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude cms --exclude _site ./ _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4

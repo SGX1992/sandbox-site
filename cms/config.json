@@ -1,0 +1,50 @@
+{
+  "notion_page": "https://app.notion.com/p/42b9967f86f381879557f8212f9dba5a",
+  "live_snapshot": "https://sandbox.fastforward.global/update/cms.json",
+  "site_hosts": [
+    "https://sandbox.fastforward.global/"
+  ],
+  "pages": [
+    {
+      "file": "update/index.html",
+      "prefix": "../",
+      "snapshot": "update/cms.json"
+    },
+    {
+      "file": "index.html",
+      "prefix": ""
+    },
+    {
+      "file": "program/index.html",
+      "prefix": "../"
+    },
+    {
+      "file": "about/index.html",
+      "prefix": "../"
+    },
+    {
+      "file": "apply/index.html",
+      "prefix": "../"
+    },
+    {
+      "file": "portfolio/index.html",
+      "prefix": "../"
+    },
+    {
+      "file": "faqs/index.html",
+      "prefix": "../"
+    }
+  ],
+  "databases": {
+    "settings": "42b9967f86f3817ebea3c9698e79576b",
+    "faqs": "42b9967f86f381da8d06d69ff2f35159",
+    "quotes": "42b9967f86f381cb8053c685e35dd7c6",
+    "team": "42b9967f86f3817f8b81f440a5f49355",
+    "logos": "42b9967f86f38165bdf0d24426f2afbb",
+    "photos": "42b9967f86f38154aee8f491fa8d8449",
+    "texts": "4399967f86f38198b97cc3cc5f5e63af",
+    "images": "4399967f86f381cd9ccee3ba486b9819"
+  },
+  "apply_endpoint": "",
+  "applications_db": ""
+}
